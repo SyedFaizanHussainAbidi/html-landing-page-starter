@@ -1,0 +1,27 @@
+{
+  "name": "html-landing-page-starter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Semantic, accessible, responsive HTML/CSS landing page starter with no framework.",
+  "license": "GPL-2.0-or-later",
+  "type": "module",
+  "scripts": {
+    "test": "npm run lint:html && npm run lint:w3c && npm run lint:css && npm run lint:js",
+    "lint:html": "html-validate index.html",
+    "lint:css": "stylelint \"assets/css/*.css\"",
+    "lint:js": "node --check assets/js/main.js",
+    "test:browser": "node tests/browser-test.mjs",
+    "lint:w3c": "java -jar node_modules/vnu-jar/build/dist/vnu.jar --errors-only index.html"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "html-validate": "^11.28.0",
+    "playwright": "^1.63.0",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard": "^41.1.0",
+    "vnu-jar": "26.12.9"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

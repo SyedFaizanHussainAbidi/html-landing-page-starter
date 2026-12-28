@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install dev tools
+        run: npm install --no-audit --no-fund
+      - name: HTML (html-validate + W3C Nu), CSS and JS checks
+        run: npm test
+      - name: Browser tests (axe-core, keyboard, form, no-JS)
+        run: CHROME_PATH="$(command -v google-chrome)" npm run test:browser
